@@ -4,7 +4,7 @@
 
 A plugin for OBS Studio that outputs white noise as sound and as video that looks like TV static. It adds two sources to the source list, "White Noise (Audio)" and "White Noise (Video)". Sound and video are separate sources, so add the one you need.
 
-[配信プラグイン倉庫くん](https://soko-kun.allegromoltov.jp/plugins/allegromoltov/simple-white-noise) にも掲載しています。 / Also listed on [Plugin Soko-kun](https://soko-kun.allegromoltov.jp/plugins/allegromoltov/simple-white-noise?lang=en).
+[配信プラグイン倉庫くん](https://soko-kun.a11v.dev/plugins/allegromoltov/simple-white-noise) にも掲載しています。 / Also listed on [Plugin Soko-kun](https://soko-kun.a11v.dev/plugins/allegromoltov/simple-white-noise?lang=en).
 
 ## Network and data / 通信とデータ
 
