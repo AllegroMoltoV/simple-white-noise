@@ -1,4 +1,4 @@
-autoload -Uz log_error log_status log_info mkcd
+autoload -Uz log_error log_status log_info log_warning mkcd
 
 if (( ! ${+project_root} )) {
   log_error "'project_root' not set. Please set before running ${0}."
@@ -35,14 +35,30 @@ if (( ! (${skips[(Ie)all]} + ${skips[(Ie)deps]}) )) {
     sudo apt-get install ${apt_args} gcc-${${target##*-}//_/-}-linux-gnu g++-${${target##*-}//_/-}-linux-gnu
   }
 
-  sudo add-apt-repository --yes ppa:obsproject/obs-studio
-  sudo apt update
+  # Launchpad has failed for over a minute while apt retried on its own: it returned HTTP 503 for the PPA,
+  # and it cut off the API response that add-apt-repository reads. Run the whole sequence again after a wait,
+  # so that an outage of a few minutes does not fail the build.
+  local -i -r max_attempts=3
+  local -i -r retry_wait_seconds=60
+  local -i attempt
+  for attempt ({1..${max_attempts}}) {
+    sudo add-apt-repository --yes ppa:obsproject/obs-studio \
+      && sudo apt update \
+      && sudo apt-get install ${apt_args} \
+        build-essential \
+        libgles2-mesa-dev \
+        libsimde-dev \
+        obs-studio \
+      && break
 
-  sudo apt-get install ${apt_args} \
-    build-essential \
-    libgles2-mesa-dev \
-    libsimde-dev \
-    obs-studio
+    if (( attempt == max_attempts )) {
+      log_error "Installing obs-studio from ppa:obsproject/obs-studio failed ${max_attempts} times"
+      return 2
+    }
+
+    log_warning "Installing obs-studio from ppa:obsproject/obs-studio failed (attempt ${attempt} of ${max_attempts}). Retrying in ${retry_wait_seconds} seconds..."
+    sleep ${retry_wait_seconds}
+  }
 
   local -a _qt_packages=()
 
