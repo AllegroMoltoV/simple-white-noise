@@ -80,7 +80,7 @@ On Windows, delete the `C:\ProgramData\obs-studio\plugins\simple-white-noise` fo
 Every release file has a build provenance attestation made by GitHub Actions. You can verify it with the [GitHub CLI](https://cli.github.com/):
 
 ```
-gh attestation verify simple-white-noise-1.1.1-windows-x64.zip --repo AllegroMoltoV/simple-white-noise
+gh attestation verify simple-white-noise-1.1.2-windows-x64.zip --repo AllegroMoltoV/simple-white-noise
 ```
 
 各ファイルの SHA-256 は、リリースのページの各ファイルの横に表示されます。
@@ -127,6 +127,10 @@ GPL-2.0-or-later。詳細は [LICENSE](LICENSE) を参照してください。
 GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ## Changelog / 更新情報
+
+### 1.1.2
+
+- ビルドとリリースに使う GitHub Actions のアクションを更新しました。プラグインの機能に変更はありません / Updated the GitHub Actions used to build and release the plugin. The plugin itself is unchanged
 
 ### 1.1.1
 
