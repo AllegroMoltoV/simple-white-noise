@@ -1,4 +1,10 @@
 {
   "name": "シンプルホワイトノイズ / Simple White Noise",
-  "os": ["windows", "linux"]
+  "os": [
+    "windows",
+    "linux"
+  ],
+  "paidFeatures": false,
+  "paidServices": [],
+  "restrictedAssets": false
 }
