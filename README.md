@@ -1,5 +1,7 @@
 # シンプルホワイトノイズ / Simple White Noise
 
+[![a11v lab](https://a11v.dev/badge.svg)](https://a11v.dev/simple-white-noise)
+
 ホワイトノイズの音と、テレビの砂嵐のようなホワイトノイズの映像を出す OBS Studio のプラグインです。ソースの一覧に「ホワイトノイズ(音声)」と「ホワイトノイズ(映像)」の 2 つが加わります。音と映像は別のソースで、必要なほうを追加します。
 
 A plugin for OBS Studio that outputs white noise as sound and as video that looks like TV static. It adds two sources to the source list, "White Noise (Audio)" and "White Noise (Video)". Sound and video are separate sources, so add the one you need.
@@ -148,3 +150,11 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 ### 1.0.0
 
 - 最初の公開版 / First public release
+
+---
+
+<img src="https://raw.githubusercontent.com/AllegroMoltoV/a11v-dev/main/site/assets/logo-on-light.svg#gh-light-mode-only" alt="a11v lab" width="120"><img src="https://raw.githubusercontent.com/AllegroMoltoV/a11v-dev/main/site/assets/logo-on-dark.svg#gh-dark-mode-only" alt="a11v lab" width="120">
+
+by [a11v lab](https://a11v.dev/simple-white-noise).
+
+a11v lab のロゴは、このリポジトリのライセンスの対象外です。 / The a11v lab logo is not covered by this repository's license.
